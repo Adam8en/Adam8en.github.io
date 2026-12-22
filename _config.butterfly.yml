@@ -371,7 +371,7 @@ mathjax:
 katex:
   enable: true
   per_page: true
-  hide_scrollbar: true
+  hide_scrollbar: false
 
 # search (搜索)
 # see https://butterfly.js.org/posts/ceeb73f/#搜索系統
@@ -673,7 +673,7 @@ tag_ui: # 留空或 index
 # The formal of image: url(http://xxxxxx.com/xxx.jpg)
 # background: '#efefef' #这是原来的背景配置
 background: url(https://adam8en-blog-image.oss-cn-guangzhou.aliyuncs.com/light-bg.jpg) #这是修改后的背景配置
-background_dark: url(https://adam8en-blog-image.oss-cn-guangzhou.aliyuncs.com/wc-page-new.jpg)
+# 深色背景配置已移至 source/css/custom.css
 # Footer Background
 footer_bg: true #这是原来的配置，也就是有底部背景
 # footer_bg: transparent #这是修改后的配置，也就是沒有底部背景
@@ -962,7 +962,8 @@ inject:
   head:
     # - <link rel="stylesheet" href="/css/background.css"> # 背景渐变插件
     # - <link rel="stylesheet" href="/css/transparency.css"> #透明度插件
-    - <link rel="stylesheet" href="/css/custom.css"> # 自定义插件
+    - <link rel="stylesheet" href="/css/custom.css">
+    - <link rel="stylesheet" href="/css/reading.css">
     # - <link rel="stylesheet" href="/css/modify.css"> # 修改插件样式，用于一图流
     # 下面这一行是新增的，引用 霞鹜文楷 屏幕阅读版 (Screen)
     - <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
@@ -972,9 +973,7 @@ inject:
     # - <script>const notMobile = (!(navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i)));</script>
     # - <script async type="text/javascript" src="https://cdn.jsdelivr.net/gh/Candinya/Kratos-Rebirth@latest/source/js/snow.min.js"></script>
     # 以上三行为雪花背景特效
-    - '<canvas id="universe"></canvas>' # 背景宇宙星光canvas
-    - '<script src="/js/universe.js"></script>' # 背景宇宙星光js文件
-    - <script src="/js/sun_moon.js" async></script> # 太阳月亮昼夜切换js文件
+    - <script src="/js/sun_moon.js" defer></script> # 太阳月亮昼夜切换js文件
     # - <script src="xxxx"></script>
 
 # CDN

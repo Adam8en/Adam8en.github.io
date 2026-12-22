@@ -115,6 +115,7 @@ lazyload:
 #看板娘
 live2d:
   enable: true
+  tagMode: true
   pluginModelPath: assets/
   model:
     use: live2d-widget-model-shizuku    #模板目录，在node_modules里,自己选择
@@ -277,3 +278,8 @@ douban:
 #   anchors:
 #     level: 1
 #     collisionSuffix: ''
+# Local preview: avoid Windows reserved ports 3000 and 3001.
+browsersync:
+  port: 13000
+  ui:
+    port: 13001

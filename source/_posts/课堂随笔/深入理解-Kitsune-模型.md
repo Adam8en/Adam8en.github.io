@@ -20,7 +20,7 @@ description: 本文介绍了Kitsune，是一种用于在线网络入侵检测的
 
 本文的创作初衷是为了完成学校布置的课程任务，要求介绍并复现一个网络入侵检测系统，于是我们选择了Kitsune进行讲解。总的来说，Kitsune是一个相对简单的模型，主打一个轻量级和无监督。如果你有关于{% bubble Autoencoder,"自动编码机","#ec5830" %}（AE）的相关知识，那么理解起来将会非常轻松。
 
-如果你想要更深层次的理解Kitsune，那么你可以去阅读它的原始论文{% referto '[1]',' "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection." *Network and Distributed System Security Symposium (NDSS), 2018.*' %}。此外，作者也在Github上开源了论文使用的代码{% referto '[2]','Kitsune GitHub 源码仓库' %}。
+如果你想要更深层次的理解Kitsune，那么你可以去阅读它的原始论文{% referto '[1]',' "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection." *Network and Distributed System Security Symposium (NDSS)，2018.*' %}。此外，作者也在Github上开源了论文使用的代码{% referto '[2]','Kitsune GitHub 源码仓库' %}。
 
 下面是对Kitsune的一个简要梳理。
 
@@ -511,7 +511,7 @@ Kitsune 的设计遵循三个核心原则：
 
 ## 参考资料
 
-{% referfrom '[1]',' "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection." Network and Distributed System Security Symposium (NDSS), 2018.','https://arxiv.org/pdf/1802.09089' %}
+{% referfrom '[1]',' "Kitsune: An Ensemble of Autoencoders for Online Network Intrusion Detection." Network and Distributed System Security Symposium (NDSS)，2018.','https://arxiv.org/pdf/1802.09089' %}
 {% referfrom '[2]','Kitsune GitHub 源码仓库','https://github.com/ymirsky/Kitsune-py' %}
 {% referfrom '[3]','BARS: Local Robustness Certification for Deep Learning based Traffic Analysis Systems','https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_f508_paper.pdf?utm_source=chatgpt.com' %}
 {% referfrom '[4]','BARS 实验复现代码（包含 smoothed_kitsune 模块）','https://github.com/KaiWangGitHub/BARS?utm_source=chatgpt.com' %}

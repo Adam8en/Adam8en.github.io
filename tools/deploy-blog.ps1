@@ -86,6 +86,9 @@ try {
     Write-Step -Number 6 -Message 'Generating the static site...'
     Invoke-ExternalCommand -FilePath $hexoCommand -Arguments @('generate')
 
+    Write-Host 'Checking generated pages before deployment...'
+    Invoke-ExternalCommand -FilePath 'node.exe' -Arguments @((Join-Path $PSScriptRoot 'check-site.cjs'))
+
     Write-Step -Number 7 -Message 'Deploying GitHub Pages...'
     Invoke-ExternalCommand -FilePath $hexoCommand -Arguments @('deploy')
 

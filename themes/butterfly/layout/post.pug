@@ -4,9 +4,8 @@ block content
   #post
     if top_img === false
       include includes/header/post-info.pug
-    //- 下面两行代码是新加的，用于将Butterfly主题改成一图流背景，并且将首页以外的顶部图移到标题下方显示。  
-    .top-img.gist(style=`background-image: url(${url_for(top_img)})`)
-    //- article#article-container.post-content!=page.content
+    if top_img
+      .top-img.gist(style=`background-image: url(${url_for(top_img)})`)
 
     article#article-container.post-content!=page.content
     include includes/post/post-copyright.pug

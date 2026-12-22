@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
+    "test": "node tools/check-site.cjs",
+    "test:layout": "node tools/check-layout.cjs",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
     "server": "hexo server"
@@ -42,5 +44,8 @@
     "hexo-wordcount": "^6.0.1",
     "live2d-widget-model-nico": "^1.0.5",
     "live2d-widget-model-shizuku": "^1.0.5"
+  },
+  "devDependencies": {
+    "playwright-core": "1.51.1"
   }
 }
