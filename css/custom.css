@@ -53,21 +53,76 @@ img {
   display: none;
 }
 
-@font-face{
-  font-family: 'WK' ;  /* 字体名自定义即可 */
-  src: url('../fonts/LXGW.ttf') format('truetype'); /* 字体文件路径 */
-  font-display : swap;
+body {
+  font-family: 'LXGW WenKai Screen', 'Microsoft YaHei', sans-serif !important;
+}
+#page-header #site-subtitle { color: var(--white); font-size: 1.05em; }
+@media (min-width: 768px) {
+  #page-header #site-subtitle { font-size: 1.4em; }
+}
+[data-theme='dark'] #web_bg {
+  background: url('https://adam8en-blog-image.oss-cn-guangzhou.aliyuncs.com/wc-page-new.jpg') center / cover no-repeat;
+}
+[data-theme='dark'] #web_bg::before { background-color: rgba(0,0,0,.4); }
+#page-header, #page-header::before { background: transparent !important; }
+#post > .top-img {
+  height: 12.5rem;
+  margin: -50px -40px 50px;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background: center / cover no-repeat;
+}
+.read-mode #post > .top-img { display: none; }
+[data-theme='dark'] #post > .top-img { filter: brightness(.8); }
+@media (max-width: 768px) {
+  #post > .top-img { margin: -1.8rem -.7rem 1.8rem; }
 }
 
-body{
-  /* font-family: 'WK', sans-serif;  */
-  /* 字体名自定义即可 */
-  /* font-size: 101% */
-
-
-  /* 将原来的 'WK' 改为 CDN 字体库的标准名称 'LXGW WenKai Screen' */
-  font-family: 'LXGW WenKai Screen', sans-serif !important;
-  
-  /* 也就是从这样：font-family: 'WK', sans-serif; */
-  /* 变成了上面那样 */
+/* Butterfly 的原生按钮负责持久化和评论区切换。 */
+#darkmode i { display: none; }
+#darkmode::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url(/img/moon.svg) center / 25px no-repeat;
 }
+[data-theme="dark"] #darkmode::before { background-image: url(/img/sun.svg); }
+.Cuteen_DarkSky {
+  position: fixed;
+  inset: 0;
+  z-index: 88888888;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#feb8b0, #fef9db);
+  animation: sky-fade 2.25s both;
+}
+.Cuteen_DarkSky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#4c3f6d, #6c62bb, #93b1ed);
+  animation: sky-dim 2s both;
+}
+[data-theme="light"] .Cuteen_DarkSky::before { animation-direction: reverse; }
+.Cuteen_DarkPlanet {
+  position: absolute;
+  inset: -50%;
+  transform-origin: center bottom;
+  animation: planet-move 2s cubic-bezier(.7,0,0,1);
+}
+.Cuteen_DarkPlanet::after {
+  content: "";
+  position: absolute;
+  left: 35%;
+  top: 40%;
+  width: 9.375rem;
+  height: 9.375rem;
+  border-radius: 50%;
+  background: linear-gradient(#fefefe,#fffbe8);
+}
+@keyframes sky-dim { from {opacity:0} to {opacity:1} }
+@keyframes sky-fade { 0%,80% {opacity:1} 100% {opacity:0} }
+@keyframes planet-move { to {transform:rotate(360deg)} }
+.search span { display: none; }
+.menus_item a { text-decoration: none !important; }

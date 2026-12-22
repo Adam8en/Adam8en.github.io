@@ -1,0 +1,71 @@
+/* Butterfly 4.9.0 · 文章阅读区 */
+#post #article-container {
+  font-size: 1.125rem;
+  line-height: 1.85;
+  max-width: 42em;
+  overflow-wrap: anywhere;
+  margin-inline: auto;
+}
+#post #article-container p { margin-block: 1em; }
+#post #article-container .katex-display {
+  font-size: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .3em;
+}
+#post #article-container figure.highlight,
+#post #article-container pre { font-size: .9375rem; }
+[data-theme="dark"] #post #article-container { color: #d3d6da; }
+
+#post #article-container :is(.highlight,pre,pre code) {
+  line-height: 1.65;
+  tab-size: 4;
+  font-family: Consolas, 'Cascadia Mono', monospace;
+}
+#post #article-container pre code { font-size: inherit; }
+#post #article-container .katex { overflow-wrap: normal; }
+#post #article-container .katex-display > .katex { min-width: max-content; }
+#post #article-container .katex-display { max-width: 100%; }
+#post #article-container :is(pre, .table-wrap) { max-width: 100%; overflow-x: auto; }
+body:has(#post) :is(#universe, #live2d-widget) { display: none !important; }
+/* 宽屏只放大文章页。覆盖 Butterfly 在 2000px 将整列改成 70% 的规则。
+   默认根字号下，1600 到 2000px 之间的正文从 756px 平滑变为 960px。 */
+@media (min-width: 1600px) {
+  .layout:has(> #post) { max-width: clamp(75rem, 75vw, 92.5rem); }
+  #post #article-container {
+    font-size: clamp(1.125rem, 1vw, 1.25rem);
+    max-width: clamp(42em, 52vw - 4.75rem, 48em);
+  }
+  /* 关闭侧栏后仍保持同样的正文行长和卡片边距。 */
+  #content-inner > #post {
+    min-width: 0;
+    max-width: clamp(54.125rem, 55.5vw - 1.375rem, 67.125rem);
+    margin-inline: auto;
+  }
+  #post #article-container :is(figure.highlight, pre) {
+    font-size: clamp(.9375rem, .8vw, 1rem);
+  }
+  #post #article-container .katex-display {
+    font-size: clamp(1rem, .9vw, 1.125rem);
+  }
+  /* 独立图表、公式和代码可向两侧各借用 16px，嵌套内容仍受父容器约束。 */
+  #post #article-container > :is(figure.highlight, .table-wrap, .katex-block, p:has(> img:only-child), p:has(> a.fancybox:only-child)) {
+    width: auto;
+    max-width: none;
+    margin-inline: -1rem;
+  }
+  #post #article-container > img {
+    max-width: calc(100% + 2rem);
+    margin-inline: 0;
+    position: relative;
+    left: 50%;
+    translate: -50% 0;
+  }
+}
+@media (max-width: 768px) {
+  #post #article-container { font-size: 1.0625rem; }
+  #post #article-container .katex-display { font-size: .875rem; }
+  #post #article-container :is(figure.highlight, pre) { font-size: .875rem; }
+  body:has(#post) #rightside { bottom: 8px; }
+  body:has(#post) #rightside:not(:has(.show)) #rightside-config-show > :not(#rightside_config) { display: none; }
+}

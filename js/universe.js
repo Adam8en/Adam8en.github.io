@@ -90,4 +90,4 @@ function dark() {
         window.requestAnimationFrame(t)
     } ()
 };
-dark()
+if (!document.getElementById('post') && !matchMedia('(prefers-reduced-motion: reduce)').matches) dark()
