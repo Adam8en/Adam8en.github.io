@@ -963,7 +963,7 @@ inject:
     # - <link rel="stylesheet" href="/css/background.css"> # 背景渐变插件
     # - <link rel="stylesheet" href="/css/transparency.css"> #透明度插件
     - <link rel="stylesheet" href="/css/custom.css">
-    - <link rel="stylesheet" href="/css/reading.css">
+    - <link rel="stylesheet" href="/css/reading.css?v=42e0da56">
     # - <link rel="stylesheet" href="/css/modify.css"> # 修改插件样式，用于一图流
     # 下面这一行是新增的，引用 霞鹜文楷 屏幕阅读版 (Screen)
     - <link rel="stylesheet" href="https://npm.elemecdn.com/lxgw-wenkai-screen-webfont/style.css" media="print" onload="this.media='all'">
