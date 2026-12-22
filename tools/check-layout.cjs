@@ -10,7 +10,7 @@ async function run () {
   try {
     const p = await browser.newPage({reducedMotion:'reduce'})
     p.setDefaultTimeout(10000)
-    await p.route('**/*', async route => {
+    const serveLocal = async route => {
       const url = new URL(route.request().url())
       if (url.origin === base) {
         const file = path.resolve(root, '.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''))
@@ -19,7 +19,8 @@ async function run () {
       }
       if (['stylesheet','font'].includes(route.request().resourceType()) && ['cdn.jsdelivr.net','npm.elemecdn.com','cdn.bootcdn.net'].includes(url.hostname)) return route.continue()
       return route.abort()
-    })
+    }
+    await p.route('**/*',serveLocal)
     // Load each page once and resize across the 2000px Butterfly breakpoint.
     const sizes = [390,1440,1599,1600,1920,1999,2000,2001,2504,2560,3840]
     for (const slug of ['08a302d5986e','5aeb5621609c','8aa53a259f2b']) {
@@ -80,6 +81,33 @@ async function run () {
         await p.locator('.exit-readmode').click()
         await p.waitForSelector('body.read-mode',{state:'detached'})
       }
+    }
+    // Use the existing Butterfly Apple detection, including iPad desktop UA.
+    const macUA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15'
+    const routePage = async (page, touch) => {
+      await page.goto(base+'/posts/5aeb5621609c/',{waitUntil:'domcontentloaded',timeout:60000})
+      await page.waitForSelector('html.apple #article-container p')
+      const cases = touch ? [[1024,18,null],[390,17,352]] : [[1440,17,756],[1920,17,922],[2560,17,960]]
+      for(const [width,expected,column] of cases) {
+        await page.setViewportSize({width,height:980})
+        await page.waitForTimeout(400)
+        const m = await page.evaluate(()=>{
+          const a=document.querySelector('#article-container')
+          const size=sel=>parseFloat(getComputedStyle(a.querySelector(sel)).fontSize)
+          return [size('p'),a.clientWidth,document.documentElement.scrollWidth,size('.katex-display')]
+        })
+        console.log(touch?'Apple touch':'Mac desktop',width,m)
+        assert.equal(m[0],expected)
+        if(column) assert.equal(m[1],column)
+        assert.equal(m[2],width)
+        assert.equal(m[3],width===390?14:16)
+      }
+    }
+    for(const touch of [false,true]) {
+      const page=await browser.newPage({userAgent:macUA,hasTouch:touch,deviceScaleFactor:2,reducedMotion:'reduce'})
+      await page.route('**/*',serveLocal)
+      await routePage(page,touch)
+      await page.close()
     }
     console.log('Browser checks passed')
   } finally {await browser.close()}

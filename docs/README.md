@@ -66,3 +66,7 @@ npm run test:layout
 - 仅限文章页，入口 source/css/reading.css。使用浏览器 CSS 视口宽度，受系统缩放和浏览器缩放影响。以 16px 根字号为基准，1600px 起逐步放宽容器，覆盖 Butterfly 在 2000px 改用 70% 宽度的规则。正文保持在 42 至 48 个全角字之间，文章列表和其他栏目沿用原主题。
 - 1440px 下正文 756px，卡片单侧留白约 55px。1920px 下正文 922px，留白约 61px。2504、2560、3840px 下正文 960px，留白约 57px。宽屏独立图表、公式和代码最多额外使用两侧各 16px，小图不强制放大。
 - 如需撤回这次适配，仅移除 reading.css 中 min-width: 1600px 的媒体查询，同时更新 tools/check-layout.cjs 中的宽屏预期。原来的桌面和移动端基础规则仍在。
+
+### Mac 桌面字号 · 2026-12-22
+
+source/css/reading.css 使用 Butterfly 的 html.apple 标记，配合可悬停的精细主指针和至少 769px 的视口。正文 1.0625rem（默认 17px），独立公式基准 1rem。正文宽度使用 rem 单独控制，在 1920px 视口下约 922px。触屏为主的设备沿用原有排版。tools/check-layout.cjs 使用 Chromium 模拟苹果设备标识、2 倍像素比和两种指针模式。回退时仅移除这段 Apple 媒体查询并更新相应测试。

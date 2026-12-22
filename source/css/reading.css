@@ -62,6 +62,15 @@ body:has(#post) :is(#universe, #live2d-widget) { display: none !important; }
     translate: -50% 0;
   }
 }
+/* Butterfly 的 apple 类也包括触屏设备，因此仅覆盖桌面精细指针。
+   栏宽按根字号计算，避免正文变小后两侧再次出现过多留白。 */
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
+  html.apple #post #article-container {
+    font-size: 1.0625rem;
+    max-width: clamp(47.25rem, 52vw - 4.75rem, 60rem);
+  }
+  html.apple #post #article-container .katex-display { font-size: 1rem; }
+}
 @media (max-width: 768px) {
   #post #article-container { font-size: 1.0625rem; }
   #post #article-container .katex-display { font-size: .875rem; }
