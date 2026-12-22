@@ -69,4 +69,4 @@ npm run test:layout
 
 ### Mac 桌面字号 · 2026-12-22
 
-source/css/reading.css 使用 Butterfly 的 html.apple 标记，配合可悬停的精细主指针和至少 769px 的视口。正文 1.0625rem（默认 17px），独立公式基准 1rem。正文宽度使用 rem 单独控制，在 1920px 视口下约 922px。触屏为主的设备沿用原有排版。tools/check-layout.cjs 使用 Chromium 模拟苹果设备标识、2 倍像素比和两种指针模式。回退时仅移除这段 Apple 媒体查询并更新相应测试。
+source/css/reading.css 使用 Butterfly 的 html.apple 标记，配合可悬停的精细主指针和至少 769px 的视口。按旧版 Kaggle 文章截图恢复正文、独立公式基准和代码块字号 0.875rem（默认 14px），行高 28px，段后 16px。Mac 文章页整体限宽 1200px，1920px 视口下正文约 786px。触屏为主的设备沿用原有排版。tools/check-layout.cjs 使用 Chromium 模拟苹果设备标识、2 倍像素比和两种指针模式。回退时仅移除这段 Apple 媒体查询并更新相应测试。

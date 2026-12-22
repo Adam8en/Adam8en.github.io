@@ -87,7 +87,7 @@ async function run () {
     const routePage = async (page, touch) => {
       await page.goto(base+'/posts/5aeb5621609c/',{waitUntil:'domcontentloaded',timeout:60000})
       await page.waitForSelector('html.apple #article-container p')
-      const cases = touch ? [[1024,18,null],[390,17,352]] : [[1440,17,756],[1920,17,922],[2560,17,960]]
+      const cases = touch ? [[1024,18,null],[390,17,352]] : [[1440,14,786],[1920,14,786],[2560,14,786]]
       for(const [width,expected,column] of cases) {
         await page.setViewportSize({width,height:980})
         await page.waitForTimeout(400)
@@ -100,13 +100,27 @@ async function run () {
         assert.equal(m[0],expected)
         if(column) assert.equal(m[1],column)
         assert.equal(m[2],width)
-        assert.equal(m[3],width===390?14:16)
+        assert.equal(m[3],touch && width>768?16:14)
       }
     }
     for(const touch of [false,true]) {
       const page=await browser.newPage({userAgent:macUA,hasTouch:touch,deviceScaleFactor:2,reducedMotion:'reduce'})
       await page.route('**/*',serveLocal)
       await routePage(page,touch)
+      if (!touch) {
+        // Match the original Kaggle article on a 2x Mac display.
+        await page.setViewportSize({width:1920,height:990})
+        await page.goto(base+'/posts/2ed6902d017c/',{waitUntil:'domcontentloaded',timeout:60000})
+        await page.waitForSelector('html.apple #article-container figure.highlight')
+        const metrics = await page.evaluate(()=>{
+          const a=document.querySelector('#article-container')
+          const p=getComputedStyle(a.querySelector('p'))
+          const code=getComputedStyle(a.querySelector('figure.highlight pre'))
+          return [p.fontSize,p.lineHeight,p.marginBottom,code.fontSize,a.clientWidth]
+        })
+        console.log('Mac Kaggle',metrics)
+        assert.deepEqual(metrics,['14px','28px','16px','14px',786])
+      }
       await page.close()
     }
     console.log('Browser checks passed')
