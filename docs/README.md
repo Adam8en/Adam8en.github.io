@@ -70,3 +70,9 @@ npm run test:layout
 ### Mac 桌面字号 · 2026-12-22
 
 source/css/reading.css 使用 Butterfly 的 html.apple 标记，配合可悬停的精细主指针和至少 769px 的视口。按旧版 Kaggle 文章截图恢复正文、独立公式基准和代码块字号 0.875rem（默认 14px），行高 28px，段后 16px。Mac 文章页整体限宽 1200px，1920px 视口下正文约 786px。触屏为主的设备沿用原有排版。tools/check-layout.cjs 使用 Chromium 模拟苹果设备标识、2 倍像素比和两种指针模式。回退时仅移除这段 Apple 媒体查询并更新相应测试。
+
+### 文章阅读偏好 · 本地预览
+
+- scripts/reader.js 通过 Hexo 的文章页注入功能加载 source/js/reader.js 和 source/css/reader.css，不改主题模板。停用时移除注入并重启 Hexo，重新生成。配套检查位于 tools/check-site.cjs 和 tools/check-layout.cjs。
+- 文章向下滚动后，桌面在右侧齿轮上方点 Aa，手机先展开齿轮菜单，阅读模式在退出按钮下方点 Aa。滑杆或 A−、A+ 可调整 12 至 24px 正文，另有紧凑、默认、宽松三种行距。按 Esc 或点击外部关闭。
+- 偏好使用当前站点本地存储 adamben.reading.v1。跨文章和同站点标签页共享，浏览器禁用存储时仅本页生效。恢复默认会清除此项，重新使用 reading.css 的设备规则，独立公式和代码块继续遵循单独的字号。预览与线上站点分别保存设置。

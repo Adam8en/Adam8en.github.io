@@ -121,6 +121,32 @@ async function run () {
         console.log('Mac Kaggle',metrics)
         assert.deepEqual(metrics,['14px','28px','16px','14px',786])
       }
+      // Reopen a different post to verify browser-local preferences and reset.
+      const initial = touch ? '17px' : '14px'
+      const chosen = touch ? '18px' : '15px'
+      const paragraph = page.locator('#article-container p').first()
+      const font = () => paragraph.evaluate(el=>getComputedStyle(el).fontSize)
+      const openReader = async () => {
+        await page.evaluate(()=>window.scrollTo({top:700,behavior:'instant'}))
+        await page.waitForTimeout(550)
+        if(touch) await page.locator('#rightside_config').click()
+        await page.locator('#reader-toggle').click()
+        const rect = await page.locator('#reader-panel').boundingBox()
+        assert.ok(rect && rect.x >= 0 && rect.x + rect.width <= page.viewportSize().width)
+      }
+      await openReader()
+      await page.locator('#reader-plus').click()
+      await page.locator('[data-line="airy"]').click()
+      assert.equal(await font(),chosen)
+      await page.keyboard.press('Escape')
+      assert.equal(await page.locator('#reader-panel').isVisible(),false)
+      await page.goto(base+'/posts/08a302d5986e/',{waitUntil:'domcontentloaded',timeout:60000})
+      await page.waitForSelector('#reader-toggle',{state:'attached'})
+      assert.equal(await font(),chosen)
+      await openReader()
+      assert.equal(await page.locator('[data-line="airy"]').getAttribute('aria-pressed'),'true')
+      await page.locator('#reader-reset').click()
+      assert.equal(await font(),initial)
       await page.close()
     }
     console.log('Browser checks passed')

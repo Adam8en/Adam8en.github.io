@@ -13,12 +13,13 @@ for (const file of ['CNAME','404.html','atom.xml','search.xml','sitemap.xml','cs
 for (const area of ['about','archives','categories','tags','games','bangumis','books','link','photos','music','comment','shuoshuo']) check(read(area+'/index.html').length,area)
 const home = read('index.html')
 for(const s of ['L2Dwidget.init','/js/universe.js','id="darkmode"','/css/custom.css']) check(home.includes(s),'Home missing '+s)
+check(!home.includes('/js/reader.js'), 'Reader should only load on posts')
 const pages = fs.readdirSync(path.join(root,'posts'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name)
 for(const id of ids) check(pages.includes(id),'Missing /posts/'+id)
 let math=0
 for(const id of pages) {
   const t = read('posts/'+id+'/index.html')
-  for(const item of ['id="article-container"','id="darkmode"','search-button','local-search.js','waline','fancybox','/css/reading.css','/js/sun_moon.js']) check(t.toLowerCase().includes(item),id+' missing '+item)
+  for(const item of ['id="article-container"','id="darkmode"','search-button','local-search.js','waline','fancybox','/css/reading.css','/js/sun_moon.js','/css/reader.css','/js/reader.js']) check(t.toLowerCase().includes(item),id+' missing '+item)
   check(!/L2Dwidget\.init|\/js\/universe\.js|\/%202018\.|\(1\?x-oss-process=style\/blog\)\.jpg/.test(t),id+' unexpected decoration or malformed link')
   if (t.includes('class="katex"')) {
     math++
